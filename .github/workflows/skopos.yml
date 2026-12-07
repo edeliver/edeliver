@@ -35,7 +35,7 @@ jobs:
     steps:
       # Pinned to a commit, because this job gets a write token; Dependabot
       # (.github/dependabot.yml) proposes updates as pull requests.
-      - uses: johannesE/skopos@1a6d2d495213f50b37058aa46a6845d2df489301 # v1.1.0
+      - uses: johannesE/skopos@77c359cae7e0fa090b56cf015d22844ce805df60 # v1.1.1
         with:
           llm_api_key: ${{ secrets.SKOPOS_LLM_API_KEY }}
           app_client_id: ${{ vars.SKOPOS_APP_CLIENT_ID }}
