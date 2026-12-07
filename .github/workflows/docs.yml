@@ -12,7 +12,12 @@ jobs:
   build-docs:
 
     runs-on: ubuntu-latest
-    container: elixir:1.20
+    container: elixir:${{ matrix.elixir }}
+
+    strategy:
+      matrix:
+        # 1.15 is the oldest Elixir ex_doc ~> 0.40 supports
+        elixir: ["1.15", "1.20"]
 
     steps:
     - uses: actions/checkout@v7

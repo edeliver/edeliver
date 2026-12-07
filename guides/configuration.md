@@ -20,7 +20,7 @@ This options can or must be set in the `.deliver/config` file to configure edeli
 | `STAGING_USER`         |       no | the ssh user for the staging hosts             |
 | `TEST_AT`              |       no | the directory on staging hosts to deploy to    |
 
-See also [Configuration Section](https://github.com/boldpoker/edeliver#user-content-configuration) in the [README](https://github.com/boldpoker/edeliver/blob/master/README.md).
+See also [Configuration Section](https://github.com/edeliver/edeliver#user-content-configuration) in the [README](https://github.com/edeliver/edeliver/blob/master/README.md).
 
 ## Use edeliver Options Permanently
 
@@ -53,4 +53,4 @@ This environment variables are set by edeliver and can be used `.deliver/config`
 | `$DEPLOY_ENVIRONMENT` | `staging|production`    |
 | `$NODE_ENVIRONMENT`   | `staging|production`    |
 
-See also [Extend edeliver (config) to fit your needs](https://github.com/boldpoker/edeliver/wiki/Extend-edeliver-(config)-to-fit-your-needs) to see some use cases.
+See also [Extend edeliver (config) to fit your needs](https://github.com/edeliver/edeliver/wiki/Extend-edeliver-(config)-to-fit-your-needs) to see some use cases.

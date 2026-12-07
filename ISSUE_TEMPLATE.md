@@ -1,6 +1,6 @@
 # Precheck
 
-* Please do not use the issues tracker for help or support (try [the wiki](https://github.com/boldpoker/edeliver/wiki), [elixir forum](https://elixirforum.com/c/elixir-questions/deployment), [#deployment on slack](https://elixir-lang.slack.com/), Stack Overflow, IRC, mailing list, etc.)
+* Please do not use the issues tracker for help or support (try [the wiki](https://github.com/edeliver/edeliver/wiki), [elixir forum](https://elixirforum.com/c/elixir-questions/deployment), [#deployment on slack](https://elixir-lang.slack.com/), Stack Overflow, IRC, mailing list, etc.)
 * For proposing a new feature, please start a discussion at the [deployment category on the elixir forum](https://elixirforum.com/c/elixir-questions/deployment)
 * For bugs, do a quick search and make sure the bug has not yet been reported
 * Finally, be nice and have fun!

@@ -30,7 +30,7 @@ run() {
   status "Publishing to hex.pm"
   confirm "Publish to hex?" && PUBLISHING_TO_HEX_PM='true' mix hex.publish
   status "Creating release on github"
-  confirm "Create release on github?" && open "https://github.com/boldpoker/edeliver/releases/new?tag=v${_new_version}"
+  confirm "Create release on github?" && open "https://github.com/edeliver/edeliver/releases/new?tag=v${_new_version}"
 }
 
 
