@@ -29,9 +29,9 @@ Once built, the [release](http://www.erlang.org/doc/design_principles/release_ha
 
 ## Community
 
-- [Issues](https://github.com/boldpoker/edeliver/issues)
+- [Issues](https://github.com/edeliver/edeliver/issues)
 - [#deployment on Slack](https://elixir-lang.slack.com/)
-- [Community Wiki](https://github.com/boldpoker/edeliver/wiki) — _feel free to contribute!_
+- [Community Wiki](https://github.com/edeliver/edeliver/wiki) — _feel free to contribute!_
 
 ## Contents
 
@@ -236,7 +236,7 @@ PRODUCTION_USER="production" # local user at deploy hosts
 DELIVER_TO="/opt/my-erlang-app" # deploy directory on production hosts
 ```
 
-To use different configurations on different hosts, you can [configure edeliver to link](https://github.com/boldpoker/edeliver/wiki/Use-per-host-configuration) the `vm.args` and/or the `sys.config` files in the release package by setting the `LINK_VM_ARGS=/path/to/vm.args` and/or `LINK_SYS_CONFIG=/path/to/sys.config` variables in the edeliver config if you use [mix](http://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html) and [distillery](https://github.com/bitwalker/distillery) to build the releases.
+To use different configurations on different hosts, you can [configure edeliver to link](https://github.com/edeliver/edeliver/wiki/Use-per-host-configuration) the `vm.args` and/or the `sys.config` files in the release package by setting the `LINK_VM_ARGS=/path/to/vm.args` and/or `LINK_SYS_CONFIG=/path/to/sys.config` variables in the edeliver config if you use [mix](http://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html) and [distillery](https://github.com/bitwalker/distillery) to build the releases.
 
 Another strategy is to use runtime environment variable evaluation (available for [distillery](https://github.com/bitwalker/distillery) and [relx](https://github.com/erlware/relx)). For more information on this technique, see [Plataformatec - Deploying Elixir with edeliver](http://blog.plataformatec.com.br/2016/06/deploying-elixir-applications-with-edeliver/)
 
@@ -294,7 +294,7 @@ mix edeliver build upgrade --from=<git-tag-or-revision>|--with=<release-version-
   [--to=<git-tag-or-revision>] [--branch=<git-branch>]
 ```
 
-Builds an _upgrade_ package that can be deployed to production hosts with running nodes _without restarting_ them. To build an upgrade package you need the release or upgrade package (when using [distillery](https://github.com/bitwalker/distillery)) of the running release. If it is available (in the release store), you can build the upgrade to the new version by passing the old  version to the `--with=<old-version>` option. If not, you can build the old release and the live upgrade from it in a single step by using the `--from=<git-tag-or-revision>` option. If you don't want to build an upgrade to the current head of the given branch (`master` is the default), you can use the `--to=<git-tag-or-revision>` option. If the upgrade package is built, you might want to _modify_ the generated upgrade instructions ([relup](http://www.erlang.org/doc/man/relup.html)) as described in the next section or (more advanced) automatically patch the relup file by implementing your own [`Edeliver.Relup.Modification`](https://github.com/boldpoker/edeliver/blob/master/lib/edeliver/relup/modification.ex)behaviour to automate this step.
+Builds an _upgrade_ package that can be deployed to production hosts with running nodes _without restarting_ them. To build an upgrade package you need the release or upgrade package (when using [distillery](https://github.com/bitwalker/distillery)) of the running release. If it is available (in the release store), you can build the upgrade to the new version by passing the old  version to the `--with=<old-version>` option. If not, you can build the old release and the live upgrade from it in a single step by using the `--from=<git-tag-or-revision>` option. If you don't want to build an upgrade to the current head of the given branch (`master` is the default), you can use the `--to=<git-tag-or-revision>` option. If the upgrade package is built, you might want to _modify_ the generated upgrade instructions ([relup](http://www.erlang.org/doc/man/relup.html)) as described in the next section or (more advanced) automatically patch the relup file by implementing your own [`Edeliver.Relup.Modification`](https://github.com/edeliver/edeliver/blob/master/lib/edeliver/relup/modification.ex)behaviour to automate this step.
 
 ### Edit upgrade instructions (relup)
 
@@ -302,11 +302,11 @@ Builds an _upgrade_ package that can be deployed to production hosts with runnin
 mix edeliver edit relup [--version=<upgrade-version>]
 ```
 
-From the auto-generated appup instructions of all included and updated applications, a [relup](http://www.erlang.org/doc/man/relup.html) file is generated during the `build upgrade` command and included in the upgrade package.  It contains the upgrade instructions for the new release version.  If there are dependencies between modules or applications, it might be necessary to modify this file, e.g. changing the order of the applications or modules that are reloaded.  If there are repeating steps to adjust the relup for your application, you can automate this step by implementing your own [`Edeliver.Relup.Modification`](https://github.com/boldpoker/edeliver/blob/master/lib/edeliver/relup/modification.ex) behavior.
+From the auto-generated appup instructions of all included and updated applications, a [relup](http://www.erlang.org/doc/man/relup.html) file is generated during the `build upgrade` command and included in the upgrade package.  It contains the upgrade instructions for the new release version.  If there are dependencies between modules or applications, it might be necessary to modify this file, e.g. changing the order of the applications or modules that are reloaded.  If there are repeating steps to adjust the relup for your application, you can automate this step by implementing your own [`Edeliver.Relup.Modification`](https://github.com/edeliver/edeliver/blob/master/lib/edeliver/relup/modification.ex) behavior.
 
 ### Auto-Versioning
 
-edeliver provides a way to automatically increment the current version for the current build and/or to append [metadata](http://semver.org/#spec-item-10) to the version (such as the current git sha).  Having unique versions for each release is important especially if you build hot code upgrades.  It also helps to determine exactly which version is running when using `mix edeliver version`.  For more information check the `--auto-version=` option described e.g in `mix edeliver help upgrade` or in the [wiki](https://github.com/boldpoker/edeliver/wiki/Auto-Versioning).
+edeliver provides a way to automatically increment the current version for the current build and/or to append [metadata](http://semver.org/#spec-item-10) to the version (such as the current git sha).  Having unique versions for each release is important especially if you build hot code upgrades.  It also helps to determine exactly which version is running when using `mix edeliver version`.  For more information check the `--auto-version=` option described e.g in `mix edeliver help upgrade` or in the [wiki](https://github.com/edeliver/edeliver/wiki/Auto-Versioning).
 
 ### Build Restrictions (rebar)
 
@@ -402,7 +402,7 @@ If something goes wrong, retry with the `--verbose` option.  If you want to see 
 
 For detailed information about the edeliver commands and their options, try `mix edeliver help <command>`.
 
-For advanced usage have a look also at the [wiki](https://github.com/boldpoker/edeliver/wiki).
+For advanced usage have a look also at the [wiki](https://github.com/edeliver/edeliver/wiki).
 
 Definitely join the #deployment channel in the [Elixir Slack community](https://elixir-lang.slack.com/) as well.
 

@@ -1,0 +1,31 @@
+name: Docs and Hex package
+
+# Builds the docs and the Hex package like `mix hex.publish` does, so a
+# release can always be published. Nothing is uploaded.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build-docs:
+
+    runs-on: ubuntu-latest
+    container: elixir:${{ matrix.elixir }}
+
+    strategy:
+      matrix:
+        # 1.15 is the oldest Elixir ex_doc ~> 0.40 supports
+        elixir: ["1.15", "1.20"]
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Install Hex and rebar
+      run: mix local.hex --force && mix local.rebar --force
+    - name: Fetch dependencies
+      run: mix deps.get
+    - name: Build docs
+      run: mix docs
+    - name: Build Hex package
+      run: mix hex.build

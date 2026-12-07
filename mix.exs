@@ -1,7 +1,7 @@
 defmodule Edeliver.Mixfile do
   use Mix.Project
 
-  @source_url "https://github.com/boldpoker/edeliver"
+  @source_url "https://github.com/edeliver/edeliver"
   @version "1.10.0"
 
   def project do
@@ -18,7 +18,9 @@ defmodule Edeliver.Mixfile do
 
   def application do
     [
-      applications: [],
+      # extra_applications (not applications) so Mix doesn't prune the
+      # code paths of ex_doc's dependencies, which breaks `mix docs`
+      extra_applications: [],
       mod: {Edeliver, []},
       registered: [Edeliver.Supervisor, Edeliver],
       env: []
@@ -27,9 +29,11 @@ defmodule Edeliver.Mixfile do
 
   defp deps do
     [
-      {:distillery, "~> 2.1.0", optional: true, warn_missing: false},
+      # runtime: false keeps distillery out of edeliver's runtime
+      # applications, like the former `applications: []` did
+      {:distillery, "~> 2.1.0", optional: true, runtime: false, warn_missing: false},
       {:meck, "~> 0.8.13", only: :test},
-      {:ex_doc, ">= 0.28.4", only: :dev, runtime: false}
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false}
     ]
   end
 
@@ -38,12 +42,13 @@ defmodule Edeliver.Mixfile do
       extras: [
         "CHANGELOG.md": [title: "Changelog"],
         "README.md": [title: "Usage"],
+        "guides/configuration.md": [title: "Configuration"],
         "guides/docker.md": [title: "Docker Support"],
         "guides/auto-versioning.md": [title: "Auto-Versioning"],
         "guides/relup-patching.md": [title: "Relup-Patching"]
       ],
       main: "readme",
-      assets: "assets",
+      assets: %{"assets" => "assets"},
       logo: "assets/logo.png",
       source_url: @source_url,
       source_ref: "v#{@version}",
