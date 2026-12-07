@@ -1,6 +1,13 @@
 eDeliver Versions
 =================
 
+__1.10.1__
+
+- Fixes
+  - projects using distillery on Elixir 1.15 or newer failed to build releases that use the edeliver plugins `Releases.Plugin.LinkConfig` or `Releases.Plugin.ModifyRelup`, because edeliver compiled without them (regression in 1.10.0)
+  - the docs build (`mix docs` and `mix hex.publish`) works on current Elixir again; CI builds the docs and the Hex package on Elixir 1.15 and 1.20
+  - links point to `github.com/edeliver/edeliver` instead of the old `boldpoker` org, and the docs include the configuration guide
+
 __1.10.0__
 
 - Backwards incompatible changes
