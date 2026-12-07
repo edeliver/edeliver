@@ -2,7 +2,7 @@
 
 ## Required Configuration
 
-This options can or must be set in the `.deliver/config` file to configure edeliver:
+These options can or must be set in the `.deliver/config` file to configure edeliver:
 
 | environment variable   | required | info                                           |
 |------------------------|----------|------------------------------------------------|
@@ -43,7 +43,7 @@ Try also `edeliver help build release`, `edeliver help build upgrade` or `edeliv
 
 ## Additional Environment Variables available in config file
 
-This environment variables are set by edeliver and can be used `.deliver/config` file to adjust something:
+These environment variables are set by edeliver and can be used in the `.deliver/config` file to adjust something:
 
 | environment variable  | possible values         |
 |-----------------------|-------------------------|
