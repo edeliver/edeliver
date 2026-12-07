@@ -179,7 +179,7 @@ When using [rebar3](https://github.com/erlang/rebar3), edeliver can be added as 
 ```erlang
 {deps, [
   % ...
-  {edeliver, {git, "https://github.com/edeliver/edeliver.git", {tag, "v1.10.0"}}}
+  {edeliver, {git, "https://github.com/edeliver/edeliver.git", {tag, "v1.10.1"}}}
 ]}.
 ```
 
@@ -200,8 +200,8 @@ When using rebar, edeliver can be added as [rebar](https://github.com/basho/reba
 ```erlang
 {deps, [
   % ...
-  {edeliver, "1.10.0",
-    {git, "https://github.com/edeliver/edeliver.git", {tag, "v1.10.0"}}}
+  {edeliver, "1.10.1",
+    {git, "https://github.com/edeliver/edeliver.git", {tag, "v1.10.1"}}}
 ]}.
 ```
 
